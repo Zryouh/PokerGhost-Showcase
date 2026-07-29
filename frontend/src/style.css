@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════
+   SPECTRAL COMMAND CENTER — Global layout rules
+═══════════════════════════════════════════════ */
+
+html,
+body,
+#app {
+  height: 100%;
+  overflow: hidden;
+  background-color: #0a0e1a;
+  color: white;
+}
+
+/* ═══════════════════════════════════════════════
+   Custom scrollbar — Spectral theme
+═══════════════════════════════════════════════ */
+
+.scrollbar-spectral {
+  scrollbar-width: thin;
+  scrollbar-color: #1e2435 transparent;
+}
+
+.scrollbar-spectral::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-spectral::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-spectral::-webkit-scrollbar-thumb {
+  background-color: #1e2435;
+  border-radius: 2px;
+}
+
+.scrollbar-spectral::-webkit-scrollbar-thumb:hover {
+  background-color: #2a3050;
+}
+
+/* ═══════════════════════════════════════════════
+   Fade-in animation (used in VillainStats)
+═══════════════════════════════════════════════ */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.25s ease-out;
+}
+
+/* ═══════════════════════════════════════════════
+   Ghost Replayer — Animations
+═══════════════════════════════════════════════ */
+
+@keyframes pulse-allin {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+}
+
+.animate-allin {
+  animation: pulse-allin 1.5s infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.4)); }
+  50% { filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.7)); }
+}
+
+.animate-active-glow {
+  animation: glow-pulse 2s ease-in-out infinite;
+}

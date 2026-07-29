@@ -1,0 +1,53 @@
+# --- Dépendances ---
+node_modules/
+.pnpm-store/
+
+# --- Builds ---
+dist/
+dist-ssr/
+build/
+.nuxt/
+.output/
+.vite/
+
+# --- Python ---
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Secrets / configuration locale ---
+.env
+.env.*
+!.env.example
+*.local
+
+# --- Bases de données ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Logs ---
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Outils locaux ---
+.claude/
+
+# --- Éditeurs / OS ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.sw?
