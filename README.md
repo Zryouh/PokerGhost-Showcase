@@ -1,53 +1,73 @@
-# PokerGhost
+# 🃏 PokerGhost
 
-Tracker de statistiques de poker en ligne : import et parsing d'historiques de mains, calcul de stats joueur/villains, et dashboard de visualisation.
+**A web app that turns raw online-poker hand histories into clear, actionable performance insights.**
 
-Ce dépôt est une **version vitrine** du projet : il contient le backend et le frontend. Les composants privés ne sont pas publiés.
+> This repository is a **public showcase** of the project (backend + frontend). Private components are not published.
 
-## Stack
+🔗 **Live demo:** [poker-ghost.pages.dev](https://poker-ghost.pages.dev)
 
-**Backend** — Python / FastAPI
-- Parsing d'historiques de mains, calcul de stats (VPIP, PFR, C-bet, etc.)
-- Auth JWT + clé API, PostgreSQL (Supabase) ou SQLite en local
-- Worker de recalcul asynchrone des stats
+---
 
-**Frontend** — Vue 3 / Vite
-- Tailwind CSS, ApexCharts, Axios
+## What it does
 
-## Démarrage rapide
+Online poker generates huge amounts of data that most players never analyze. PokerGhost automates the whole pipeline — from importing hand histories to visualizing performance — so players can understand their game and improve.
+
+- **Automated data ingestion** — import and parse hand histories, no manual work
+- **Player statistics** — key poker metrics computed automatically (VPIP, PFR, C-bet, and more)
+- **Interactive dashboards** — visualize your results at a glance
+- **Win/loss analysis** — track profit and loss over time
+- **Data matrix & session insights** — spot patterns across tables and time slots
+
+---
+
+## Tech stack
+
+**Frontend** — Vue.js 3 (Composition API) · TypeScript · Vite
+Reactive dashboards, interactive charts, responsive UI.
+
+**Backend** — Python · FastAPI
+Hand-history parsing, statistics engine, REST API.
+
+**Database** — PostgreSQL (Supabase)
+
+**Infrastructure** — Railway (API) · Cloudflare Pages (frontend) · Docker · CI/CD
+
+---
+
+## Architecture
+
+```
+┌─────────────┐      REST API      ┌──────────────┐      ┌────────────┐
+│  Vue.js 3   │  ───────────────►  │   FastAPI    │ ───► │ PostgreSQL │
+│  Frontend   │  ◄───────────────  │   Backend    │      │ (Supabase) │
+└─────────────┘      JSON          └──────────────┘      └────────────┘
+   Cloudflare                          Railway
+```
+
+---
+
+## Getting started
 
 ### Backend
-
 ```bash
 cd backend
-python -m venv .venv
-.venv\Scripts\activate      # Windows  (source .venv/bin/activate sous Linux/macOS)
+cp .env.example .env        # fill in your own values
 pip install -r requirements.txt
-cp .env.example .env        # puis renseigner les valeurs
 uvicorn main:app --reload
 ```
 
-API disponible sur `http://127.0.0.1:8000` (docs : `/docs`).
-
 ### Frontend
-
 ```bash
 cd frontend
+cp .env.example .env        # fill in your own values
 npm install
-cp .env.example .env.local  # puis renseigner VITE_API_URL et VITE_GHOST_API_KEY
 npm run dev
 ```
 
-## Configuration
+---
 
-Aucun secret n'est versionné. Chaque partie fournit un `.env.example` listant les variables attendues :
+## About this project
 
-- `backend/.env.example` — base de données, Supabase, secrets JWT / API, CORS
-- `frontend/.env.example` — URL de l'API et clé Ghost
+PokerGhost is a personal SaaS project built end to end — from product design and data pipeline to frontend and deployment. It reflects how I like to work: taking an idea to production autonomously, with a focus on clean architecture and real usability.
 
-## Structure
-
-```
-backend/    API FastAPI, parser, services de stats, migrations
-frontend/   application Vue 3
-```
+*Built by [Youssef Zriouh](https://github.com/Zryouh).*
